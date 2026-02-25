@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+
+<style>
+    body { font-family: Arial; background:#f2f2f2; padding:20px; }
+    .container { max-width:500px; margin:auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 8px #ccc; }
+    h2 { text-align:center; }
+    .form-group { margin-bottom:12px; }
+    label { font-weight:bold; display:block; margin-bottom:4px; }
+    input, textarea { width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; }
+    button { width:100%; padding:10px; background:#28a745; color:#fff; border:none; border-radius:5px; font-size:16px; cursor:pointer; }
+    button:hover { background:#218838; }
+    .error { color:red; font-size:0.85em; }
+    .hidden { display:none; }
+    .result p { margin:8px 0; }
+</style>
+</head>
+
+<body>
+
+<!-- FORM SECTION -->
+<div class="container" id="formSection">
+    <h2>Student Registration Form</h2>
+    <form id="studentForm">
+
+        <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="firstName">
+            <span class="error" id="firstNameError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName">
+            <span class="error" id="lastNameError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="age">
+            <span class="error" id="ageError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Class</label>
+            <input type="text" id="studentClass">
+            <span class="error" id="studentClassError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Mobile</label>
+            <input type="text" id="mobile">
+            <span class="error" id="mobileError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea id="address"></textarea>
+            <span class="error" id="addressError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>College</label>
+            <input type="text" id="college">
+            <span class="error" id="collegeError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email">
+            <span class="error" id="emailError"></span>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<!-- DETAILS SECTION -->
+<div class="container hidden" id="detailsSection">
+    <h2>Registered Student Details</h2>
+    <div class="result" id="result"></div>
+    <button onclick="goBack()">Register Another Student</button>
+</div>
+
+<script>
+document.getElementById("studentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let valid = true;
+
+    // Clear old errors
+    const errorIds = ["firstNameError","lastNameError","ageError","studentClassError","mobileError","addressError","collegeError","emailError"];
+    errorIds.forEach(id => document.getElementById(id).innerText = "");
+
+    // Get values
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
+    const age = parseInt(document.getElementById("age").value);
+    const studentClass = document.getElementById("studentClass").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const college = document.getElementById("college").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    // Validation
+    if(!/^[A-Za-z]+$/.test(firstName)){
+        document.getElementById("firstNameError").innerText = "Only alphabets allowed";
+        valid = false;
+    }
+
+    if(!/^[A-Za-z]+$/.test(lastName)){
+        document.getElementById("lastNameError").innerText = "Only alphabets allowed";
+        valid = false;
+    }
+
+    if(isNaN(age) || age < 18 || age > 50){
+        document.getElementById("ageError").innerText = "Age must be between 18 and 50";
+        valid = false;
+    }
+
+    if(studentClass === ""){
+        document.getElementById("studentClassError").innerText = "Class is required";
+        valid = false;
+    }
+
+    if(!/^\d{10}$/.test(mobile)){
+        document.getElementById("mobileError").innerText = "Enter valid 10-digit number";
+        valid = false;
+    }
+
+    if(address === ""){
+        document.getElementById("addressError").innerText = "Address is required";
+        valid = false;
+    }
+
+    if(college === ""){
+        document.getElementById("collegeError").innerText = "College name is required";
+        valid = false;
+    }
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        document.getElementById("emailError").innerText = "Enter valid email address";
+        valid = false;
+    }
+
+    // If valid → show details section
+    if(valid){
+        document.getElementById("formSection").classList.add("hidden");
+        document.getElementById("detailsSection").classList.remove("hidden");
+
+        document.getElementById("result").innerHTML = `
+            <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+            <p><strong>Age:</strong> ${age}</p>
+            <p><strong>Class:</strong> ${studentClass}</p>
+            <p><strong>Mobile:</strong> ${mobile}</p>
+            <p><strong>Address:</strong> ${address}</p>
+            <p><strong>College:</strong> ${college}</p>
+            <p><strong>Email:</strong> ${email}</p>
+        `;
+    }
+});
+
+function goBack(){
+    document.getElementById("studentForm").reset();
+    document.getElementById("detailsSection").classList.add("hidden");
+    document.getElementById("formSection").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>

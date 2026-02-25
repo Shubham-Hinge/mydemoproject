@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admission Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+        }
+        form, .result-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        input[type="button"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="button"]:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+        .result-box h2 {
+            color: #4CAF50;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .result-box p {
+            margin: 6px 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="formContainer">
+<form id="admissionForm">
+    <h2>Admission Form</h2>
+
+    <label>PRN No.:</label>
+    <input type="text" id="prnNo" required>
+    <span class="error" id="prnError"></span>
+
+    <label>Name:</label>
+    <input type="text" id="name" required onkeyup="this.value = this.value.toUpperCase()">
+    <span class="error" id="nameError"></span>
+
+    <label>Class:</label>
+    <input type="text" id="class" required>
+
+    <label>Previous Qualification:</label>
+    <input type="text" id="qualification" required>
+
+    <input type="button" value="Submit" onclick="submitForm()">
+</form>
+</div>
+
+<!-- Result Box -->
+<div id="resultBox" class="result-box" style="display:none;"></div>
+
+<script>
+function submitForm() {
+    // Clear previous errors
+    document.getElementById("prnError").textContent = "";
+    
+    var prn = document.getElementById("prnNo").value.trim();
+    var name = document.getElementById("name").value.trim();
+    var className = document.getElementById("class").value.trim();
+    var qualification = document.getElementById("qualification").value.trim();
+
+    var valid = true;
+
+    // Validate PRN: numbers only, max 12 digits
+    if (!/^\d{1,12}$/.test(prn)) {
+        document.getElementById("prnError").textContent = "PRN must be numeric and max 12 digits";
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    // Clear form and container
+    document.getElementById("formContainer").innerHTML = "";
+
+    // Display result
+    var resultHTML = `
+        <h2>Admission Details Submitted</h2>
+        <p><strong>PRN No.:</strong> ${prn}</p>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Class:</strong> ${className}</p>
+        <p><strong>Previous Qualification:</strong> ${qualification}</p>
+    `;
+    var resultBox = document.getElementById("resultBox");
+    resultBox.innerHTML = resultHTML;
+    resultBox.style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
